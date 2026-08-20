@@ -191,6 +191,11 @@ strong {
   white-space: nowrap;
 }
 
+.job-description {
+  margin: 0.15em 0 0 0;
+  color: var(--color-text-light);
+}
+
 .job ul {
   margin: 0.2em 0 0.5em 1.2em;
   padding: 0;

@@ -29,7 +29,7 @@ contact:
         url: "https://medium.com/@crmorales.achiardi"
 
 summary: >
-  Maker. Agentic systems builder, speaker, educator, and author. Design Engineer from Chile. I build pipelines and tooling that optimizes design & code workflows. Developing the skills, infrastructure, and methodology to make that real. No translation gaps, no interpretation errors. Just seamless execution between design and code.
+  Maker. Agentic systems builder, speaker, educator, and author. Design Engineer from Chile. I build pipelines and tooling that optimizes design & code workflows. Developing agent skills, infrastructure, and methodology that makes it real. No translation gaps, no interpretation errors. Just seamless execution between design and code.
 
 skills:
   - - "Complex Systems Design"
@@ -37,7 +37,7 @@ skills:
     - "Design Systems"
     - "Code-Based Prototyping"
   - - "AI-Assisted Workflows"
-    - "AI-Assisted development"
+    - "AI-Assisted Development"
     - "Research-Driven Design"
 
 languages:
@@ -48,26 +48,38 @@ experience:
   - company: "Enara Health"
     role: "Design Engineer"
     start: "Sep 2023"
-    end: "present"
+    end: "Jul 2026"
     achievements:
       - >
-        Architected Enara's agentic design system; Token pipeline, contract schemas, and an agent-infrastructure layer (scaffolding, token audits, metadata, codebase indexing, PR review) that auto-enforces DesignOps + DevOps rules through the whole pipeline. The system sustains 100% component metadata and barrel-export parity, zero hardcoded colors across 42 components, and 1:1 auto-generated documentation. A self-auditing system that ensures governance at scale.
+        Architected Enara's agentic design system: contract-driven architecture and agent infrastructure. Support for React and React Native libraries, consumed by a 10-engineer team. 100% component metadata and barrel-export parity, zero hardcoded colors across 80+ components, 1:1 auto-generated documentation.
+      - >
+        Extended the system beyond engineering: tooling and knowledge bases that let HR, marketing, sales, operations, and C-level generate on-brand artifacts without design review. Built an AI-literacy benchmark across those departments and co-created a lab where high-literacy staff demoed work and personal projects for feedback.
+      - >
+        Migrated the website from WordPress to Enara's infrastructure, effectively reducing maintenance costs by 90%. Built agent-driven automation pipelines for content updates. Implemented integrations to content sources that enable always-up-to-date, member-facing features.
       - >
         Led the member app redesign grounded in a clinical study on key success factors in telehealth weight care. Consolidated core actions, resulting in +29% appointment clicks, +13% progress views, and +25% more members using logging tools.
-      - >
-        Redesigned Enara's website, contributing to 16.5% growth in active members and 230% more partner submissions.
       - >
         Directed Enara's brand refresh, aligning clinic assets, sales decks, and digital platforms under a unified identity and standardized design patterns.
 
   - company: "Honda"
-    role: "Web Designer - UX Consultant"
+    role: "Web Designer - UX Consultant (Contract)"
     start: "Dec 2022"
     end: "Feb 2024"
+    description: >
+      Research, analysis, and design, partnering directly with the Digital Marketing Leader.
     achievements:
       - >
         Led user research for Honda Services redesign (463 owners, 74.6% completion rate). AI-assisted analysis crossing demographic, behavioral and attitudinal data. Discovered 61% of loyal customers didn't know the platform existed, surfaced behavioral insights that enabled a go-to-market strategy shift.
       - >
         Designed landing pages that drove a 30% lift in leads for Honda's latest cars and motorcycles.
+
+  - company: "Freelance"
+    role: "Web & Brand Design"
+    start: "Aug 2015"
+    end: "Dec 2022"
+    achievements:
+      - >
+        Long-term client work across branding, web, marketing design, video and commercial photography production.
 
 talks:
   - title: "Encoding governance on agentic design systems"
@@ -83,10 +95,12 @@ shipped:
   - category: "Articles"
     entries:
       - text: >
-          <a href="https://medium.com/@crmorales.achiardi/list/agentic-design-systems-25eb67b1201a">"Towards an agentic design system"</a>, Medium series featuring articles published in Design Systems Collective.
+          <a href="https://medium.com/@crmorales.achiardi/list/agentic-design-systems-25eb67b1201a">"Towards an agentic design system"</a> &mdash; Making a design system legible to AI agents. An 8-part series in Design Systems Collective.
+      - text: >
+          <a href="https://medium.com/@crmorales.achiardi/list/design-systems-foundations-b0c7c4aeff0d">"Design systems foundations"</a> &mdash; A 3-part series reframing design systems as shared language and contracts, not component libraries. Published in Design Systems Collective.
   - category: "Open source tools"
     entries:
       - text: >
-          Built a <a href="https://github.com/cris-achiardi/claude-skills">Claude skills</a> that superpowers design to code workflows and enables the functional layers for agentic design systems with 1K+ installs via NPM.
+          Shipped a <a href="https://www.npmjs.com/search?q=%40giorris">Claude skills plugin</a> that superpowers design to code workflows and enables the functional layers for agentic design systems with 1K+ installs via NPM.
       - text: >
-          Published 2 <a href="https://www.figma.com/@cristianmorale1">Figma plugins</a>: DS Adoption Tracker and Code Syntax Generator. Essential for design system adoption tracking and Figma to code pipelines.
+          Published 3 <a href="https://www.figma.com/@giorris">Figma plugins</a>: DS Adoption Tracker, Code Syntax Generator, and Component Spec. Essential for design system adoption tracking, Figma to code pipelines, and component documentation.

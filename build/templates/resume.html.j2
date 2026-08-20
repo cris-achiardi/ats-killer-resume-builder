@@ -70,6 +70,7 @@
         <p class="job-title"><strong>{{ job.company }}</strong> - {{ job.role }}</p>
         <p class="job-dates">{{ job.start }} to {{ job.end }}</p>
       </div>
+      {% if job.description %}<p class="job-description">{{ job.description }}</p>{% endif %}
       <ul>
         {% for item in job.achievements %}
         <li>{{ item }}</li>
