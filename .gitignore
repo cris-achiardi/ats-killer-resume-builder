@@ -1,3 +1,10 @@
+# Your resume data - copy resume.example.yaml to resume.yaml to get started.
+# Kept out of version control so personal details are not published.
+build/resume.yaml
+
+# Personal reference material
+docs/references/
+
 # Build output
 build/output/
 

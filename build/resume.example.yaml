@@ -1,0 +1,130 @@
+# Copy this file to `resume.yaml` and replace the content with your own:
+#
+#   cp resume.example.yaml resume.yaml
+#
+# `resume.yaml` is gitignored, so your personal details stay out of version
+# control. Every section below maps to a block in templates/resume.html.j2.
+
+name: "Ada Lovelace"
+role: "Product Engineer"
+
+# Contact columns, rendered left to right across the header.
+# `icon` must be a key in ICON_MAP in build.py. Omit `url` for plain text.
+# Available icons: email, linkedin, location, web, github, medium
+contact:
+  - label: "Contact info"
+    entries:
+      - icon: email
+        text: "ada@example.com"
+        url: "mailto:ada@example.com"
+      - icon: linkedin
+        text: "ada-lovelace"
+        url: "https://linkedin.com/in/ada-lovelace"
+      - icon: location
+        text: "London, UK (UTC +0)"
+  - label: "Portfolio"
+    entries:
+      - icon: web
+        text: "example.com"
+        url: "https://example.com"
+  - label: "Github"
+    entries:
+      - icon: github
+        text: "adalovelace"
+        url: "https://github.com/adalovelace"
+  - label: "Medium"
+    entries:
+      - icon: medium
+        text: "ada"
+        url: "https://medium.com/@ada"
+
+# Two or three sentences. Lead with what you do, not what you want.
+summary: >
+  Product engineer with ten years across data tooling and developer platforms.
+  I build the systems other teams build on: pipelines, shared libraries, and the
+  documentation that keeps them honest. Equally comfortable shaping a roadmap
+  and shipping the code underneath it.
+
+# Each inner list is one row in the rendered table. Keep rows to 3-4 items so
+# they fit the page width.
+skills:
+  - - "Distributed Systems"
+    - "API Design"
+    - "Developer Tooling"
+    - "Data Pipelines"
+  - - "Technical Writing"
+    - "Mentoring"
+    - "Incident Response"
+
+languages:
+  - "English - Native"
+  - "French - B2"
+
+# Most recent first. `description` is optional: a one-line framing of the
+# engagement, rendered above the achievement list. Omit it entirely if the
+# bullets speak for themselves.
+experience:
+  - company: "Analytical Engines Ltd"
+    role: "Staff Product Engineer"
+    start: "Mar 2021"
+    end: "present"
+    achievements:
+      - >
+        Designed and shipped the internal API gateway now serving 40+ services,
+        cutting median integration time for a new service from three weeks to
+        two days.
+      - >
+        Rebuilt the batch processing pipeline around idempotent workers,
+        eliminating the manual replay work that had consumed roughly a day per
+        week of on-call time.
+      - >
+        Introduced the RFC process the platform team still uses; 60+ proposals
+        reviewed, with architecture decisions traceable to a written rationale.
+
+  - company: "Difference Machines"
+    role: "Senior Engineer (Contract)"
+    start: "Jan 2019"
+    end: "Feb 2021"
+    description: >
+      Embedded with the data platform team, reporting to the VP of Engineering.
+    achievements:
+      - >
+        Migrated the reporting stack off a legacy warehouse, reducing query
+        costs by 60% while holding p95 dashboard load under two seconds.
+      - >
+        Wrote the onboarding guide and sample projects that brought four new
+        hires to first production deploy inside a week.
+
+  - company: "Freelance"
+    role: "Web Development"
+    start: "Sep 2015"
+    end: "Dec 2018"
+    achievements:
+      - >
+        Long-term client work across marketing sites, e-commerce builds, and
+        content infrastructure for small publishers.
+
+# Conference talks, workshops, guest lectures. Delete the section from this
+# file and from resume.html.j2 if you have none.
+talks:
+  - title: "Notes on the Analytical Engine"
+    url: "https://example.com/conference"
+    publication: "Systems Conference 2026"
+    date: "Jun 4, 2026"
+  - title: "Idempotence in practice"
+    publication: "London Platform Meetup"
+    date: "Nov 12, 2025"
+
+# Writing, open source, side projects. `text` accepts inline HTML, so links
+# work: <a href="...">label</a>
+shipped:
+  - category: "Articles"
+    entries:
+      - text: >
+          <a href="https://example.com/series">"Building for other builders"</a>
+          &mdash; A 4-part series on platform ergonomics.
+  - category: "Open source"
+    entries:
+      - text: >
+          Maintainer of <a href="https://example.com/project">example-project</a>,
+          a schema validation library with 2K+ weekly downloads.

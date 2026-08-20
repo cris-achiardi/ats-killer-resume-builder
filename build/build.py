@@ -20,6 +20,7 @@ OUTPUT_DIR = SCRIPT_DIR / "output"
 CSS_PATH = SCRIPT_DIR / "css" / "resume.css"
 TEMPLATE_DIR = SCRIPT_DIR / "templates"
 ICONS_DIR = PROJECT_ROOT / "icons"
+EXAMPLE_PATH = SCRIPT_DIR / "resume.example.yaml"
 
 ICON_MAP = {
     "email": "mail.svg",
@@ -32,8 +33,15 @@ ICON_MAP = {
 
 
 def load_resume_data() -> dict:
-    """Load resume.yaml."""
-    with open(SCRIPT_DIR / "resume.yaml", encoding="utf-8") as f:
+    """Load resume.yaml, pointing at the example file if it is missing."""
+    resume_path = SCRIPT_DIR / "resume.yaml"
+    if not resume_path.exists():
+        raise SystemExit(
+            f"No resume.yaml found at {resume_path}.\n"
+            f"Copy the example to get started:\n\n"
+            f"    cp {EXAMPLE_PATH.name} resume.yaml\n"
+        )
+    with open(resume_path, encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
