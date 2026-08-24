@@ -63,6 +63,14 @@ languages:
 # Most recent first. `description` is optional: a one-line framing of the
 # engagement, rendered above the achievement list. Omit it entirely if the
 # bullets speak for themselves.
+#
+# An entry takes one of two shapes:
+#
+#   Single role  - company + role + start/end + achievements, as below.
+#   Several roles at one company - drop the top-level `role` and give the entry
+#   a `tenures` list instead. The company line then carries the full span and
+#   each tenure carries its own role, dates, optional description, and
+#   achievements. See "Difference Machines" further down.
 experience:
   - company: "Analytical Engines Ltd"
     role: "Staff Product Engineer"
@@ -81,19 +89,28 @@ experience:
         Introduced the RFC process the platform team still uses; 60+ proposals
         reviewed, with architecture decisions traceable to a written rationale.
 
+  # Multi-role shape: no top-level `role`, a `tenures` list instead. The
+  # company span should cover the earliest start to the latest end.
   - company: "Difference Machines"
-    role: "Senior Engineer (Contract)"
     start: "Jan 2019"
     end: "Feb 2021"
-    description: >
-      Embedded with the data platform team, reporting to the VP of Engineering.
-    achievements:
-      - >
-        Migrated the reporting stack off a legacy warehouse, reducing query
-        costs by 60% while holding p95 dashboard load under two seconds.
-      - >
-        Wrote the onboarding guide and sample projects that brought four new
-        hires to first production deploy inside a week.
+    tenures:
+      - role: "Senior Engineer (Contract)"
+        start: "Mar 2020"
+        end: "Feb 2021"
+        description: >
+          Embedded with the data platform team, reporting to the VP of Engineering.
+        achievements:
+          - >
+            Migrated the reporting stack off a legacy warehouse, reducing query
+            costs by 60% while holding p95 dashboard load under two seconds.
+      - role: "Engineer (Contract)"
+        start: "Jan 2019"
+        end: "Feb 2020"
+        achievements:
+          - >
+            Wrote the onboarding guide and sample projects that brought four new
+            hires to first production deploy inside a week.
 
   - company: "Freelance"
     role: "Web Development"

@@ -174,6 +174,13 @@ strong {
 /* --------------------------------------------------------------------------
    Work Experience
    -------------------------------------------------------------------------- */
+/* Same dotted rule that separates sections, now separating companies. First
+   entry has no rule above it — the "Work Experience" heading already opens it. */
+.job + .job {
+  border-top: 1px dotted var(--color-rule);
+  padding-top: 0.55em;
+}
+
 .job-header {
   display: flex;
   justify-content: space-between;
@@ -189,11 +196,47 @@ strong {
   font-size: 9pt;
   font-weight: 500;
   white-space: nowrap;
+  margin: 0;
 }
 
 .job-description {
   margin: 0.15em 0 0 0;
-  color: var(--color-text-light);
+}
+
+/* Nested role tenures under one company. Indented just enough to read as
+   subordinate to the company line without pushing the text column in far
+   enough to shorten the justified bullets. */
+.tenure {
+  margin-top: 0.35em;
+  padding-left: 0.6em;
+}
+
+.tenure-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.tenure-title {
+  font-size: 8.5pt;
+  font-weight: 500;
+  margin: 0;
+}
+
+.tenure-dates {
+  font-size: 8pt;
+  font-weight: 500;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.tenure ul {
+  margin: 0.2em 0 0.35em 1.2em;
+  padding: 0;
+}
+
+.tenure:last-child ul {
+  margin-bottom: 0.5em;
 }
 
 .job ul {
@@ -263,6 +306,24 @@ section {
   break-inside: avoid;
 }
 
+/* Work Experience is the one section too tall to hold together. Keeping it
+   whole shoves the entire block to the next page and leaves most of a page
+   blank behind it, so let it flow and protect the jobs inside instead. */
+section.experience {
+  break-inside: auto;
+}
+
 .job {
+  break-inside: avoid;
+}
+
+/* Multi-tenure companies may break across pages so the pages fill properly.
+   The trade-off is that a continuation page can open on a role title with no
+   employer line above it. Set this back to `avoid` to keep companies whole. */
+.job:has(.tenure) {
+  break-inside: auto;
+}
+
+.tenure {
   break-inside: avoid;
 }

@@ -62,10 +62,37 @@
   </section>
 
   <!-- Work Experience -->
-  <section>
+  <section class="experience">
     <h2>Work Experience</h2>
     {% for job in resume.experience %}
     <div class="job">
+      {#
+        Two shapes are supported. A job with `tenures` is one company holding
+        several dated roles: the company line carries the full span and each
+        tenure gets its own sub-header. Without `tenures` it stays the original
+        single-role block, so existing resume.yaml files keep rendering.
+      #}
+      {% if job.tenures %}
+      <div class="job-header">
+        <p class="job-title"><strong>{{ job.company }}</strong></p>
+        <p class="job-dates">{{ job.start }} to {{ job.end }}</p>
+      </div>
+      {% if job.description %}<p class="job-description">{{ job.description }}</p>{% endif %}
+      {% for tenure in job.tenures %}
+      <div class="tenure">
+        <div class="tenure-header">
+          <p class="tenure-title">{{ tenure.role }}</p>
+          <p class="tenure-dates">{{ tenure.start }} to {{ tenure.end }}</p>
+        </div>
+        {% if tenure.description %}<p class="job-description">{{ tenure.description }}</p>{% endif %}
+        <ul>
+          {% for item in tenure.achievements %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+      {% else %}
       <div class="job-header">
         <p class="job-title"><strong>{{ job.company }}</strong> - {{ job.role }}</p>
         <p class="job-dates">{{ job.start }} to {{ job.end }}</p>
@@ -76,6 +103,7 @@
         <li>{{ item }}</li>
         {% endfor %}
       </ul>
+      {% endif %}
     </div>
     {% endfor %}
   </section>
