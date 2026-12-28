@@ -132,8 +132,9 @@ talks:
     publication: "London Platform Meetup"
     date: "Nov 12, 2025"
 
-# Writing, open source, side projects. `text` accepts inline HTML, so links
-# work: <a href="...">label</a>
+# Writing, open source, side projects. `text` is the only field that accepts
+# HTML, limited to <a href="...">, <em> and <strong>, with http, https or
+# mailto links. Other tags are dropped; every other field is plain text.
 shipped:
   - category: "Articles"
     entries:

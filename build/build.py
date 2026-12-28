@@ -4,9 +4,13 @@
 import os
 import platform
 from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import url2pathname
 
+import nh3
 import yaml
 from jinja2 import Environment, FileSystemLoader
+from markupsafe import Markup
 
 # macOS WeasyPrint library path workaround
 if platform.system() == "Darwin":
@@ -30,6 +34,11 @@ ICON_MAP = {
     "github": "github.svg",
     "medium": "medium.svg",
 }
+
+# The only places the PDF step may load files from: local assets referenced by
+# the stylesheet, and the hosts behind its Google Fonts import.
+ASSET_DIRS = (CSS_PATH.parent, ICONS_DIR)
+FONT_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com"}
 
 
 def load_resume_data() -> dict:
@@ -55,12 +64,27 @@ def load_icons() -> dict:
     return icons
 
 
+def inline_html(text) -> Markup:
+    """Keep links and emphasis in a YAML value, drop every other tag."""
+    return Markup(
+        nh3.clean(
+            str(text),
+            tags={"a", "em", "strong"},
+            attributes={"a": {"href"}},
+            url_schemes={"http", "https", "mailto"},
+            url_relative="deny",
+            link_rel=None,
+        )
+    )
+
+
 def render_html(data: dict) -> str:
     """Render resume data through Jinja2 template."""
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATE_DIR)),
-        autoescape=False,
+        autoescape=True,
     )
+    env.filters["inline_html"] = inline_html
     template = env.get_template("resume.html.j2")
     icons = load_icons()
     return template.render(
@@ -70,11 +94,32 @@ def render_html(data: dict) -> str:
     )
 
 
+def check_asset_url(url: str) -> str:
+    """Return the URL to load for a project asset or font, or raise ValueError."""
+    parts = urlsplit(url)
+    if parts.scheme == "https" and parts.netloc in FONT_HOSTS:
+        return url
+    if parts.scheme == "file" and not parts.netloc:
+        # Compare the plain path first: resolving a network path contacts it.
+        path = Path(os.path.abspath(url2pathname(parts.path)))
+        if any(path.is_relative_to(d.absolute()) for d in ASSET_DIRS):
+            path = path.resolve()
+            if any(path.is_relative_to(d.resolve()) for d in ASSET_DIRS):
+                return path.as_uri()
+    raise ValueError(f"not a project asset or font: {url}")
+
+
 def generate_pdf(html_path: Path, pdf_path: Path):
     """Convert HTML to PDF using WeasyPrint."""
     from weasyprint import HTML
+    from weasyprint.urls import URLFetcher
 
-    HTML(filename=str(html_path)).write_pdf(str(pdf_path))
+    class AssetFetcher(URLFetcher):
+        # Redirects come back through fetch(), so each hop is checked too.
+        def fetch(self, url, headers=None):
+            return super().fetch(check_asset_url(url), headers)
+
+    HTML(filename=str(html_path), url_fetcher=AssetFetcher()).write_pdf(str(pdf_path))
 
 
 def main():
