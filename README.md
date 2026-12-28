@@ -81,7 +81,8 @@ python build.py
 
 - **Content** — Edit `build/resume.yaml`. The YAML structure maps directly to the template sections: contact, summary, skills, languages, experience, talks, and shipped projects. Experience entries also accept an optional `description` field, rendered as a one-line framing above the achievement list.
 - **Add or remove sections** — The resume is fully driven by YAML. To add a new section, define it in `resume.yaml` and add a matching block in `resume.html.j2`. To remove one, delete it from both files. You can use AI (Claude, ChatGPT, etc.) to generate new YAML sections or rewrite existing ones. The simplest approach is to give the AI your existing CV in whatever format you have it (PDF, Word, plain text) and let it generate the `resume.yaml` for you. The tool takes care of making the exported PDF ATS-friendly — all your data gets parsed from a single, ultra-lightweight YAML file.
-- **Styling** — Edit `build/css/resume.css` to change fonts, spacing, colors, and layout.
+- **HTML in YAML** — Only `shipped[].text` accepts HTML, limited to `<a href>`, `<em>` and `<strong>` with `http`, `https` or `mailto` links. Every other field is plain text, so write `&` rather than `&amp;`.
+- **Styling** — Edit `build/css/resume.css` to change fonts, spacing, colors, and layout. The PDF step only loads files from `build/css/` and `icons/`, plus Google Fonts; to use another host, add it to `FONT_HOSTS` in `build.py`.
 - **Layout** — Edit `build/templates/resume.html.j2` to change the HTML structure.
 - **Icons** — Drop SVG files into `icons/` and map them in `build.py`'s `ICON_MAP`.
 

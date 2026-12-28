@@ -131,7 +131,7 @@
       <p class="shipped-category"><strong>{{ group.category }}</strong></p>
       <ul>
         {% for item in group.entries %}
-        <li>{{ item.text | safe }}</li>
+        <li>{{ item.text | inline_html }}</li>
         {% endfor %}
       </ul>
     </div>
